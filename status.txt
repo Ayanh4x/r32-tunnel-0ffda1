@@ -1,10 +1,10 @@
-ts=2026-12-31T13:57:45Z
-iter=14 elapsed_s=195
+ts=2026-12-31T13:58:00Z
+iter=15 elapsed_s=210
 url_http2=https://related-road-accounts-erp.trycloudflare.com
 url_quic=https://slides-plugin-talks-films.trycloudflare.com
 cf_procs=2044 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol http2 --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;2045 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol quic --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;
 http2_getent=2606:4700::6810:e684 related-road-accounts-erp.trycloudflare.com;2606:4700::6810:e784 related-road-accounts-erp.trycloudflare.com;
-http2_dig=104.16.230.132;104.16.231.132;
+http2_dig=104.16.231.132;104.16.230.132;
 http2_curl=200
 http2_curlerr=
 quic_getent=2606:4700::6810:e784 slides-plugin-talks-films.trycloudflare.com;2606:4700::6810:e684 slides-plugin-talks-films.trycloudflare.com;
@@ -47,6 +47,6 @@ curl_region1_7844=000 err=
 2026-12-31T13:54:29Z INF precheck complete hard_fail=false run_id=e88735a2-3f0d-49b4-8c31-646b97e0fb70 suggested_protocol=quic
 2026-12-31T13:54:29Z INF Registered tunnel connection connIndex=0 connection=10d0efb3-a348-4a49-9bd8-49c8f1bce934 event=0 ip=198.41.192.27 key_exchange=X25519MLKEM768 location=yul01 protocol=quic signature_algorithm=ECDSA
 --- server.log tail 3 ---
-[srv] "GET /redir?to=http%3A%2F%2F172.18.0.1%3A3000%2F&maxRedirects=0 HTTP/1.1" 302 -
+[srv] "GET /redir?to=http%3A%2F%2F172.21.0.1%3A3000%2F&maxRedirects=0 HTTP/1.1" 302 -
 [srv] "GET /ok HTTP/1.1" 200 -
 [srv] "GET /ok HTTP/1.1" 200 -
