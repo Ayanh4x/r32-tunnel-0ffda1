@@ -1,0 +1,103 @@
+name: r17-tunnel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: r17-tunnel
+  cancel-in-progress: true
+
+jobs:
+  tunnel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Start redirect server and dual cloudflared quick tunnels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p /tmp/r17
+          echo 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJUaW55IEhUVFAgc2VydmVyIGZvciBvcmFjbGUgU1NSRiB0ZXN0czogL29rLCAvZWNobywgL3JlZGlyP3RvPSwgL3JlZGlyMzAxP3RvPSwgL3Nsb3c/bXM9IiIiCmltcG9ydCBzeXMsIGpzb24sIHRpbWUsIHVybGxpYi5wYXJzZQpmcm9tIGh0dHAuc2VydmVyIGltcG9ydCBCYXNlSFRUUFJlcXVlc3RIYW5kbGVyLCBUaHJlYWRpbmdIVFRQU2VydmVyCgpjbGFzcyBIKEJhc2VIVFRQUmVxdWVzdEhhbmRsZXIpOgogICAgcHJvdG9jb2xfdmVyc2lvbiA9ICdIVFRQLzEuMScKICAgIGRlZiBsb2dfbWVzc2FnZShzZWxmLCBmbXQsICphcmdzKToKICAgICAgICBzeXMuc3RkZXJyLndyaXRlKCdbc3J2XSAnICsgKGZtdCAlIGFyZ3MpICsgJ1xuJyk7IHN5cy5zdGRlcnIuZmx1c2goKQogICAgZGVmIF9zZW5kKHNlbGYsIGNvZGUsIGJvZHk9YicnLCBjdHlwZT0nYXBwbGljYXRpb24vanNvbicsIGhlYWRlcnM9Tm9uZSk6CiAgICAgICAgc2VsZi5zZW5kX3Jlc3BvbnNlKGNvZGUpCiAgICAgICAgc2VsZi5zZW5kX2hlYWRlcignQ29udGVudC1UeXBlJywgY3R5cGUpCiAgICAgICAgc2VsZi5zZW5kX2hlYWRlcignQ29udGVudC1MZW5ndGgnLCBzdHIobGVuKGJvZHkpKSkKICAgICAgICBzZWxmLnNlbmRfaGVhZGVyKCdDYWNoZS1Db250cm9sJywgJ25vLXN0b3JlJykKICAgICAgICBmb3IgaywgdiBpbiAoaGVhZGVycyBvciB7fSkuaXRlbXMoKTogc2VsZi5zZW5kX2hlYWRlcihrLCB2KQogICAgICAgIHNlbGYuZW5kX2hlYWRlcnMoKQogICAgICAgIGlmIGJvZHk6IHNlbGYud2ZpbGUud3JpdGUoYm9keSkKICAgIGRlZiBkb19HRVQoc2VsZik6CiAgICAgICAgdSA9IHVybGxpYi5wYXJzZS51cmxwYXJzZShzZWxmLnBhdGgpCiAgICAgICAgcXMgPSB1cmxsaWIucGFyc2UucGFyc2VfcXModS5xdWVyeSkKICAgICAgICBpZiB1LnBhdGggPT0gJy9vaycgb3IgdS5wYXRoID09ICcvJzoKICAgICAgICAgICAgc2VsZi5fc2VuZCgyMDAsIGpzb24uZHVtcHMoeydyMTcnOiAnb2snLCAncGF0aCc6IHUucGF0aCwgJ3RzJzogaW50KHRpbWUudGltZSgpKX0pLmVuY29kZSgpKQogICAgICAgIGVsaWYgdS5wYXRoID09ICcvZWNobyc6CiAgICAgICAgICAgIGQgPSB7J3BhdGgnOiBzZWxmLnBhdGgsICdoZWFkZXJzJzogZGljdChzZWxmLmhlYWRlcnMpfQogICAgICAgICAgICBzZWxmLl9zZW5kKDIwMCwganNvbi5kdW1wcyhkKS5lbmNvZGUoKSkKICAgICAgICBlbGlmIHUucGF0aCBpbiAoJy9yZWRpcicsICcvcmVkaXIzMDEnLCAnL3JlZGlyMzAyJywgJy9yZWRpcjMwNycsICcvcmVkaXIzMDgnKToKICAgICAgICAgICAgdG8gPSBxcy5nZXQoJ3RvJywgWycnXSlbMF0KICAgICAgICAgICAgY29kZSA9IHsnL3JlZGlyJzogMzAyLCAnL3JlZGlyMzAxJzogMzAxLCAnL3JlZGlyMzAyJzogMzAyLCAnL3JlZGlyMzA3JzogMzA3LCAnL3JlZGlyMzA4JzogMzA4fVt1LnBhdGhdCiAgICAgICAgICAgIGlmIG5vdCB0bzogcmV0dXJuIHNlbGYuX3NlbmQoNDAwLCBiJ3siZXJyIjoibWlzc2luZyB0byJ9JykKICAgICAgICAgICAgc2VsZi5fc2VuZChjb2RlLCBiJycsIGhlYWRlcnM9eydMb2NhdGlvbic6IHRvfSkKICAgICAgICBlbGlmIHUucGF0aCA9PSAnL3Nsb3cnOgogICAgICAgICAgICBtcyA9IGludChxcy5nZXQoJ21zJywgWycyMDAwJ10pWzBdKTsgdGltZS5zbGVlcChtcy8xMDAwLjApCiAgICAgICAgICAgIHNlbGYuX3NlbmQoMjAwLCBqc29uLmR1bXBzKHsnc2xlcHQnOiBtc30pLmVuY29kZSgpKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIHNlbGYuX3NlbmQoNDA0LCBqc29uLmR1bXBzKHsnbm90Zm91bmQnOiBzZWxmLnBhdGh9KS5lbmNvZGUoKSkKICAgIGRvX1BPU1QgPSBkb19HRVQKCmlmIF9fbmFtZV9fID09ICdfX21haW5fXyc6CiAgICBwb3J0ID0gaW50KHN5cy5hcmd2WzFdKSBpZiBsZW4oc3lzLmFyZ3YpID4gMSBlbHNlIDE4MDgwCiAgICBUaHJlYWRpbmdIVFRQU2VydmVyKCgnMTI3LjAuMC4xJywgcG9ydCksIEgpLnNlcnZlX2ZvcmV2ZXIoKQo=' | base64 -d > /tmp/r17/redir_server.py
+          echo 'aW1wb3J0IGJhc2U2NCwganNvbiwgb3MsIHN5cywgdXJsbGliLnJlcXVlc3QKUkVQTyA9IG9zLmVudmlyb25bIkdJVEhVQl9SRVBPU0lUT1JZIl0KVE9LID0gb3MuZW52aXJvblsiR0hfVE9LRU4iXQpIRFIgPSB7IkF1dGhvcml6YXRpb24iOiAiQmVhcmVyICIgKyBUT0ssICJBY2NlcHQiOiAiYXBwbGljYXRpb24vdm5kLmdpdGh1Yitqc29uIn0KZGVmIHB1dChwYXRoLCBjb250ZW50LCBtc2cpOgogICAgc2hhID0gTm9uZQogICAgdHJ5OgogICAgICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoImh0dHBzOi8vYXBpLmdpdGh1Yi5jb20vcmVwb3MvIiArIFJFUE8gKyAiL2NvbnRlbnRzLyIgKyBwYXRoLCBoZWFkZXJzPUhEUikKICAgICAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxLCB0aW1lb3V0PTE1KSBhcyByOgogICAgICAgICAgICBzaGEgPSBqc29uLmxvYWQocikuZ2V0KCJzaGEiKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBwYXNzCiAgICBib2R5ID0geyJtZXNzYWdlIjogbXNnLCAiY29udGVudCI6IGJhc2U2NC5iNjRlbmNvZGUoY29udGVudC5lbmNvZGUoKSkuZGVjb2RlKCksICJicmFuY2giOiAibWFpbiJ9CiAgICBpZiBzaGE6CiAgICAgICAgYm9keVsic2hhIl0gPSBzaGEKICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoImh0dHBzOi8vYXBpLmdpdGh1Yi5jb20vcmVwb3MvIiArIFJFUE8gKyAiL2NvbnRlbnRzLyIgKyBwYXRoLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBkYXRhPWpzb24uZHVtcHMoYm9keSkuZW5jb2RlKCksIG1ldGhvZD0iUFVUIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaGVhZGVycz1kaWN0KEhEUiwgKip7IkNvbnRlbnQtVHlwZSI6ICJhcHBsaWNhdGlvbi9qc29uIn0pKQogICAgdHJ5OgogICAgICAgIHdpdGggdXJsbGliLnJlcXVlc3QudXJsb3BlbihyZXEsIHRpbWVvdXQ9MjApIGFzIHI6CiAgICAgICAgICAgIHByaW50KCJwdXQiLCBwYXRoLCByLnN0YXR1cykKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZToKICAgICAgICBwcmludCgicHV0IGZhaWwiLCBwYXRoLCBlKQppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgcHV0KHN5cy5hcmd2WzFdLCBzeXMuc3RkaW4ucmVhZCgpLCBzeXMuYXJndlsyXSkK' | base64 -d > /tmp/r17/publish.py
+          nohup python3 /tmp/r17/redir_server.py 18080 > /tmp/r17/server.log 2>&1 &
+          echo "redir_server pid $!"
+          sleep 1
+          echo "local_check: $(curl -s -m 5 http://127.0.0.1:18080/ok || true)"
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/r17/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x /tmp/r17/cloudflared
+          /tmp/r17/cloudflared --version
+          nohup /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol http2 --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0 > /tmp/r17/cf_http2.log 2>&1 &
+          echo "cf_http2 pid $!"
+          nohup /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol quic --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0 > /tmp/r17/cf_quic.log 2>&1 &
+          echo "cf_quic pid $!"
+          U1=""
+          U2=""
+          for i in $(seq 1 45); do
+            [ -z "$U1" ] && U1=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/r17/cf_http2.log | head -1 || true)
+            [ -z "$U2" ] && U2=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/r17/cf_quic.log | head -1 || true)
+            if [ -n "$U1" ] && [ -n "$U2" ]; then break; fi
+            sleep 2
+          done
+          echo "TUNNEL_URL_HTTP2=$U1"
+          echo "TUNNEL_URL_QUIC=$U2"
+          H1="${U1#https://}"
+          H2="${U2#https://}"
+          probe_host() {
+            local h="$1"; local tag="$2"
+            if [ -z "$h" ]; then echo "${tag}_curl=no_url"; return; fi
+            local ge dg code err
+            ge=$(getent hosts "$h" | head -2 | tr '\n' ';' || true)
+            if command -v dig >/dev/null 2>&1; then dg=$(dig +short +time=3 +tries=1 "$h" A 2>/dev/null | head -3 | tr '\n' ';' || true); else dg="no-dig"; fi
+            code=$(curl -sS -m 5 -o /dev/null -w '%{http_code}' "https://$h/ok" 2>/tmp/r17/curl_${tag}.err || true)
+            err=$(head -c 150 /tmp/r17/curl_${tag}.err 2>/dev/null | tr '\n' ' ')
+            echo "${tag}_getent=$ge"
+            echo "${tag}_dig=$dg"
+            echo "${tag}_curl=${code:-err}"
+            echo "${tag}_curlerr=$err"
+          }
+          START=$SECONDS
+          n=0
+          while [ $((SECONDS - START)) -lt 600 ]; do
+            n=$((n+1))
+            t0=$SECONDS
+            {
+              echo "ts=$(date -u +%FT%TZ)"
+              echo "iter=$n elapsed_s=$((SECONDS - START))"
+              echo "url_http2=$U1"
+              echo "url_quic=$U2"
+              echo "cf_procs=$(pgrep -a cloudflared | head -4 | tr '\n' ';')"
+              probe_host "$H1" http2
+              probe_host "$H2" quic
+              if timeout 5 bash -c '</dev/tcp/198.41.192.7/7844' 2>/dev/null; then echo "tcp_7844_198.41.192.7=ok"; else echo "tcp_7844_198.41.192.7=fail"; fi
+              if timeout 5 bash -c '</dev/tcp/198.41.192.7/443' 2>/dev/null; then echo "tcp_443_198.41.192.7=ok"; else echo "tcp_443_198.41.192.7=fail"; fi
+              r1=$(timeout 8 curl -s -m 6 -o /dev/null -w '%{http_code}' https://region1.v2.argotunnel.com:7844/ 2>/tmp/r17/r1.err || true)
+              echo "curl_region1_7844=${r1:-err} err=$(head -c 150 /tmp/r17/r1.err 2>/dev/null | tr '\n' ' ')"
+              echo "--- cf_http2.log tail 15 ---"
+              tail -n 15 /tmp/r17/cf_http2.log
+              echo "--- cf_quic.log tail 15 ---"
+              tail -n 15 /tmp/r17/cf_quic.log
+              echo "--- server.log tail 3 ---"
+              tail -n 3 /tmp/r17/server.log
+            } | python3 /tmp/r17/publish.py status.txt "status iter $n"
+            # also publish first seen URL for compatibility
+            if [ "$n" = "1" ]; then
+              printf '%s\n' "${U1:-$U2}" | python3 /tmp/r17/publish.py tunnel_url.txt "tunnel url http2"
+            fi
+            d=$((15 - (SECONDS - t0)))
+            [ $d -gt 0 ] && sleep $d
+          done
+          echo "=== diag done, keepalive start $(date -u +%FT%TZ) ==="
+          i=0
+          while [ $i -lt 84 ]; do
+            sleep 180
+            i=$((i+1))
+            c1=$(curl -s -m 8 -o /dev/null -w '%{http_code}' "${U1}/ok" 2>/dev/null || true)
+            c2=$(curl -s -m 8 -o /dev/null -w '%{http_code}' "${U2}/ok" 2>/dev/null || true)
+            echo "heartbeat $i/84 $(date -u +%FT%TZ) http2=$c1 quic=$c2"
+          done
+          echo "=== keepalive end $(date -u +%FT%TZ) ==="
+
