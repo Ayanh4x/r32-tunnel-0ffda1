@@ -1,0 +1,50 @@
+ts=2026-12-31T13:54:30Z
+iter=1 elapsed_s=0
+url_http2=https://related-road-accounts-erp.trycloudflare.com
+url_quic=https://slides-plugin-talks-films.trycloudflare.com
+cf_procs=2044 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol http2 --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;2045 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol quic --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;
+http2_getent=
+http2_dig=
+http2_curl=000
+http2_curlerr=curl: (6) Could not resolve host: related-road-accounts-erp.trycloudflare.com 
+quic_getent=
+quic_dig=
+quic_curl=000
+quic_curlerr=curl: (6) Could not resolve host: slides-plugin-talks-films.trycloudflare.com 
+tcp_7844_198.41.192.7=ok
+tcp_443_198.41.192.7=ok
+curl_region1_7844=000 err=
+--- cf_http2.log tail 15 ---
+2026-12-31T13:54:29Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+2026-12-31T13:54:29Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+2026-12-31T13:54:29Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+2026-12-31T13:54:29Z INF |                                                                                      |
+2026-12-31T13:54:29Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+2026-12-31T13:54:29Z INF +--------------------------------------------------------------------------------------+
+2026-12-31T13:54:29Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=480f126f-96ed-4118-aa73-605221ce3b6a status=pass target=region1.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=480f126f-96ed-4118-aa73-605221ce3b6a status=pass target=region2.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=480f126f-96ed-4118-aa73-605221ce3b6a status=pass target=region1.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=480f126f-96ed-4118-aa73-605221ce3b6a status=pass target=region2.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=480f126f-96ed-4118-aa73-605221ce3b6a status=pass target=region1.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=480f126f-96ed-4118-aa73-605221ce3b6a status=pass target=region2.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="Cloudflare API" details="API is reachable" run_id=480f126f-96ed-4118-aa73-605221ce3b6a status=pass target=api.cloudflare.com:443
+2026-12-31T13:54:29Z INF precheck complete hard_fail=false run_id=480f126f-96ed-4118-aa73-605221ce3b6a suggested_protocol=http2
+2026-12-31T13:54:29Z INF Registered tunnel connection connIndex=0 connection=352b37a3-cd3c-4945-a160-b089581bb97d event=0 ip=198.41.200.193 key_exchange=X25519MLKEM768 location=yyz08 protocol=http2 signature_algorithm=ECDSA
+--- cf_quic.log tail 15 ---
+2026-12-31T13:54:29Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-31T13:54:29Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-31T13:54:29Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-31T13:54:29Z INF |                                                                                     |
+2026-12-31T13:54:29Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-31T13:54:29Z INF +-------------------------------------------------------------------------------------+
+2026-12-31T13:54:29Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=e88735a2-3f0d-49b4-8c31-646b97e0fb70 status=pass target=region1.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=e88735a2-3f0d-49b4-8c31-646b97e0fb70 status=pass target=region2.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=e88735a2-3f0d-49b4-8c31-646b97e0fb70 status=pass target=region1.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=e88735a2-3f0d-49b4-8c31-646b97e0fb70 status=pass target=region2.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=e88735a2-3f0d-49b4-8c31-646b97e0fb70 status=pass target=region1.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=e88735a2-3f0d-49b4-8c31-646b97e0fb70 status=pass target=region2.v2.argotunnel.com
+2026-12-31T13:54:29Z INF precheck component="Cloudflare API" details="API is reachable" run_id=e88735a2-3f0d-49b4-8c31-646b97e0fb70 status=pass target=api.cloudflare.com:443
+2026-12-31T13:54:29Z INF precheck complete hard_fail=false run_id=e88735a2-3f0d-49b4-8c31-646b97e0fb70 suggested_protocol=quic
+2026-12-31T13:54:29Z INF Registered tunnel connection connIndex=0 connection=10d0efb3-a348-4a49-9bd8-49c8f1bce934 event=0 ip=198.41.192.27 key_exchange=X25519MLKEM768 location=yul01 protocol=quic signature_algorithm=ECDSA
+--- server.log tail 3 ---
+[srv] "GET /ok HTTP/1.1" 200 -
