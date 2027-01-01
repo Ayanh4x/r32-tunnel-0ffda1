@@ -1,5 +1,5 @@
-ts=2027-01-01T19:29:20Z
-iter=21 elapsed_s=300
+ts=2027-01-01T19:29:35Z
+iter=22 elapsed_s=315
 url_http2=https://glenn-diy-gauge-total.trycloudflare.com
 url_quic=https://faq-willow-receive-pacific.trycloudflare.com
 cf_procs=2018 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol http2 --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;2019 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol quic --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;
@@ -47,6 +47,6 @@ curl_region1_7844=000 err=
 2027-01-01T19:24:20Z INF precheck complete hard_fail=false run_id=9fa24917-e260-4119-addc-f166384427f4 suggested_protocol=quic
 2027-01-01T19:24:20Z INF Registered tunnel connection connIndex=0 connection=320fdfb4-bb7c-44a6-886f-32e79ec33632 event=0 ip=198.41.200.193 key_exchange=X25519MLKEM768 location=dfw08 protocol=quic signature_algorithm=ECDSA
 --- server.log tail 3 ---
-[srv] "GET /ok HTTP/1.1" 200 -
+[srv] "GET /redir?to=http%3A%2F%2F172.18.0.4%3A8080%2Fhealth&maxRedirects=0 HTTP/1.1" 302 -
 [srv] "GET /ok HTTP/1.1" 200 -
 [srv] "GET /ok HTTP/1.1" 200 -
