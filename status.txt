@@ -1,5 +1,5 @@
-ts=2027-01-02T04:40:23Z
-iter=20 elapsed_s=285
+ts=2027-01-02T04:40:38Z
+iter=21 elapsed_s=300
 url_http2=https://routine-certification-clarity-interpretation.trycloudflare.com
 url_quic=https://bills-voted-dish-depending.trycloudflare.com
 cf_procs=2053 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol http2 --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;2054 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol quic --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;
@@ -7,8 +7,8 @@ http2_getent=2606:4700::6810:e684 routine-certification-clarity-interpretation.t
 http2_dig=104.16.231.132;104.16.230.132;
 http2_curl=200
 http2_curlerr=
-quic_getent=2606:4700::6810:e684 bills-voted-dish-depending.trycloudflare.com;2606:4700::6810:e784 bills-voted-dish-depending.trycloudflare.com;
-quic_dig=104.16.231.132;104.16.230.132;
+quic_getent=2606:4700::6810:e784 bills-voted-dish-depending.trycloudflare.com;2606:4700::6810:e684 bills-voted-dish-depending.trycloudflare.com;
+quic_dig=104.16.230.132;104.16.231.132;
 quic_curl=200
 quic_curlerr=
 tcp_7844_198.41.192.7=ok
