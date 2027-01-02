@@ -1,16 +1,16 @@
-ts=2027-01-02T04:35:02Z
-iter=1 elapsed_s=0
+ts=2027-01-02T04:35:17Z
+iter=2 elapsed_s=15
 url_http2=https://experimental-elephant-monitors-reid.trycloudflare.com
 url_quic=https://paperback-pressed-legendary-input.trycloudflare.com
 cf_procs=2042 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol http2 --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;2043 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol quic --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;
-http2_getent=
+http2_getent=2606:4700::6810:e784 experimental-elephant-monitors-reid.trycloudflare.com;2606:4700::6810:e684 experimental-elephant-monitors-reid.trycloudflare.com;
 http2_dig=
-http2_curl=000
-http2_curlerr=curl: (6) Could not resolve host: experimental-elephant-monitors-reid.trycloudflare.com 
+http2_curl=200
+http2_curlerr=
 quic_getent=
 quic_dig=
 quic_curl=000
-quic_curlerr=curl: (6) Could not resolve host: paperback-pressed-legendary-input.trycloudflare.com 
+quic_curlerr=curl: (7) Failed to connect to paperback-pressed-legendary-input.trycloudflare.com port 443 after 50 ms: Could not connect to server 
 tcp_7844_198.41.192.7=ok
 tcp_443_198.41.192.7=ok
 curl_region1_7844=000 err=
@@ -47,4 +47,5 @@ curl_region1_7844=000 err=
 2027-01-02T04:35:01Z INF precheck complete hard_fail=false run_id=2d997270-f03d-4f98-a1fb-bc1ace442f91 suggested_protocol=quic
 2027-01-02T04:35:01Z INF Registered tunnel connection connIndex=0 connection=44bd3606-2338-49f4-b9ff-8f66099a3f90 event=0 ip=198.41.192.167 key_exchange=X25519MLKEM768 location=dfw01 protocol=quic signature_algorithm=ECDSA
 --- server.log tail 3 ---
+[srv] "GET /ok HTTP/1.1" 200 -
 [srv] "GET /ok HTTP/1.1" 200 -
