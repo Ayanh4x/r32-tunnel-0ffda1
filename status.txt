@@ -1,14 +1,14 @@
-ts=2027-01-02T04:39:38Z
-iter=17 elapsed_s=240
+ts=2027-01-02T04:39:53Z
+iter=18 elapsed_s=255
 url_http2=https://routine-certification-clarity-interpretation.trycloudflare.com
 url_quic=https://bills-voted-dish-depending.trycloudflare.com
 cf_procs=2053 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol http2 --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;2054 /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol quic --edge-ip-version 4 --no-autoupdate --metrics 127.0.0.1:0;
-http2_getent=2606:4700::6810:e684 routine-certification-clarity-interpretation.trycloudflare.com;2606:4700::6810:e784 routine-certification-clarity-interpretation.trycloudflare.com;
-http2_dig=104.16.230.132;104.16.231.132;
+http2_getent=2606:4700::6810:e784 routine-certification-clarity-interpretation.trycloudflare.com;2606:4700::6810:e684 routine-certification-clarity-interpretation.trycloudflare.com;
+http2_dig=104.16.231.132;104.16.230.132;
 http2_curl=200
 http2_curlerr=
 quic_getent=2606:4700::6810:e684 bills-voted-dish-depending.trycloudflare.com;2606:4700::6810:e784 bills-voted-dish-depending.trycloudflare.com;
-quic_dig=104.16.231.132;104.16.230.132;
+quic_dig=104.16.230.132;104.16.231.132;
 quic_curl=200
 quic_curlerr=
 tcp_7844_198.41.192.7=ok
@@ -47,6 +47,6 @@ curl_region1_7844=000 err=
 2027-01-02T04:35:38Z INF precheck complete hard_fail=false run_id=9eee18c7-e4a6-4e00-a289-160d0e78e5a3 suggested_protocol=quic
 2027-01-02T04:35:38Z INF Registered tunnel connection connIndex=0 connection=53397b60-8847-4f0f-af0e-8c38feffdcc6 event=0 ip=198.41.200.43 key_exchange=X25519MLKEM768 location=sjc05 protocol=quic signature_algorithm=ECDSA
 --- server.log tail 3 ---
-[srv] "GET /ok HTTP/1.1" 200 -
+[srv] "GET /redir?to=http%3A%2F%2Fexample.com%2F HTTP/1.1" 302 -
 [srv] "GET /ok HTTP/1.1" 200 -
 [srv] "GET /ok HTTP/1.1" 200 -
